@@ -28,3 +28,7 @@ Pretty much _everything_ can be changed in the overlay's settings tab in tosu: k
 - [KeyOverlay by HosizoraN](https://github.com/HosizoraN): counter above the key name, per-key BPM and the number animation.
 - [KeyOverlay by cyperdark](https://github.com/cyperdark) and [BTMC Key Overlay by L1te](https://github.com/L1teD): reference for the trail and key layout.
 - Fonts: [Nunito](https://github.com/googlefonts/nunito) and [Baloo 2](https://github.com/EkType/Baloo2), both under the SIL Open Font License.
+
+## License
+
+[MIT](LICENSE). Third-party files (tosu, Odometer and the fonts) keep their own licenses, listed in the [LICENSE](LICENSE) file.
