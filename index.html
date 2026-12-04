@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ivuia KeyOverlay</title>
+  <link rel="icon" type="image/x-icon" href="img/fav.ico">
+  <link rel="stylesheet" href="css/odometr.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Your CSS: loads last, so it wins over css/style.css -->
+  <link rel="stylesheet" href="styles/custom.css">
+</head>
+
+<body class="loading">
+  <div id="root">
+    <div id="lanes">
+      <div class="lane" data-key="k1">
+        <canvas class="trail"></canvas>
+        <div class="key"><span class="fill"></span><span class="name">K1</span><span class="count">0</span></div>
+        <span class="label"><span class="count">0</span><span class="name">K1</span></span>
+        <span class="bpm"><span class="bpm-value">0</span>bpm</span>
+      </div>
+      <div class="lane" data-key="k2">
+        <canvas class="trail"></canvas>
+        <div class="key"><span class="fill"></span><span class="name">K2</span><span class="count">0</span></div>
+        <span class="label"><span class="count">0</span><span class="name">K2</span></span>
+        <span class="bpm"><span class="bpm-value">0</span>bpm</span>
+      </div>
+      <div class="lane" data-key="m1">
+        <canvas class="trail"></canvas>
+        <div class="key"><span class="fill"></span><span class="name">M1</span><span class="count">0</span></div>
+        <span class="label"><span class="count">0</span><span class="name">M1</span></span>
+        <span class="bpm"><span class="bpm-value">0</span>bpm</span>
+      </div>
+      <div class="lane" data-key="m2">
+        <canvas class="trail"></canvas>
+        <div class="key"><span class="fill"></span><span class="name">M2</span><span class="count">0</span></div>
+        <span class="label"><span class="count">0</span><span class="name">M2</span></span>
+        <span class="bpm"><span class="bpm-value">0</span>bpm</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- number animation (Odometer, as in KeyOverlay by HosizoraN) -->
+  <script>window.odometerOptions = { auto: false };</script>
+  <script src="js/odometr.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

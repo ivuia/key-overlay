@@ -1,0 +1,202 @@
+[
+  {
+    "uniqueID": "onlyPlaying",
+    "type": "checkbox",
+    "title": "Show only while playing",
+    "description": "Hidden in menus; shown while playing and on the results screen.",
+    "options": "",
+    "value": false
+  },
+  {
+    "uniqueID": "showMouse",
+    "type": "checkbox",
+    "title": "Show M1 and M2",
+    "description": "",
+    "options": "",
+    "value": false
+  },
+  {
+    "uniqueID": "keyStyle",
+    "type": "options",
+    "title": "Key style",
+    "description": "Default = a thin bar. Square = a key with a border.",
+    "options": [
+      "Default",
+      "Square"
+    ],
+    "value": "Default"
+  },
+  {
+    "uniqueID": "pressAnim",
+    "type": "options",
+    "title": "Press animation",
+    "description": "Squeeze: the key gets squeezed. Fill: the color rises while you hold. Pulse: a glow on each click, stronger the faster you tap.",
+    "options": [
+      "Squeeze",
+      "Fill while held",
+      "Pulse on click",
+      "Off"
+    ],
+    "value": "Squeeze"
+  },
+  {
+    "uniqueID": "colorK1",
+    "type": "color",
+    "title": "K1 pressed color",
+    "description": "",
+    "options": "",
+    "value": "#ffffff"
+  },
+  {
+    "uniqueID": "colorK2",
+    "type": "color",
+    "title": "K2 pressed color",
+    "description": "",
+    "options": "",
+    "value": "#ffffff"
+  },
+  {
+    "uniqueID": "colorMouse",
+    "type": "color",
+    "title": "Mouse pressed color (M1 and M2)",
+    "description": "",
+    "options": "",
+    "value": "#ffffff"
+  },
+  {
+    "uniqueID": "keyColor",
+    "type": "color",
+    "title": "Key color (released)",
+    "description": "",
+    "options": "",
+    "value": "#686868"
+  },
+  {
+    "uniqueID": "textColor",
+    "type": "color",
+    "title": "Text color",
+    "description": "Counter, name and BPM.",
+    "options": "",
+    "value": "#ffffff"
+  },
+  {
+    "uniqueID": "borderColor",
+    "type": "color",
+    "title": "Border color",
+    "description": "Square style only.",
+    "options": "",
+    "value": "#686868"
+  },
+  {
+    "uniqueID": "trailKeyColor",
+    "type": "checkbox",
+    "title": "Trail uses the key color",
+    "description": "Off: every trail uses the color below.",
+    "options": "",
+    "value": true
+  },
+  {
+    "uniqueID": "trailColor",
+    "type": "color",
+    "title": "Trail color",
+    "description": "",
+    "options": "",
+    "value": "#ffffff"
+  },
+  {
+    "uniqueID": "radius",
+    "type": "number",
+    "title": "Corner roundness",
+    "description": "0 = sharp corners.",
+    "options": "",
+    "value": 8
+  },
+  {
+    "uniqueID": "keyGap",
+    "type": "number",
+    "title": "Key spacing",
+    "description": "Space between the keys, in pixels.",
+    "options": "",
+    "value": 6
+  },
+  {
+    "uniqueID": "trailSpeed",
+    "type": "number",
+    "title": "Trail speed",
+    "description": "",
+    "options": "",
+    "value": 350
+  },
+  {
+    "uniqueID": "invert",
+    "type": "checkbox",
+    "title": "Trail to the right",
+    "description": "Off: the trail goes to the left.",
+    "options": "",
+    "value": false
+  },
+  {
+    "uniqueID": "namePos",
+    "type": "options",
+    "title": "Name and counter",
+    "description": "Beside the key, the counter sits above the name. In the Default style, \"Inside the key\" hides them.",
+    "options": [
+      "Inside the key",
+      "Left",
+      "Right",
+      "Hidden"
+    ],
+    "value": "Inside the key"
+  },
+  {
+    "uniqueID": "nameText",
+    "type": "options",
+    "title": "Name text",
+    "description": "osu! keybinds = the keys you play with (e.g. Z, X).",
+    "options": [
+      "osu! keybinds",
+      "K1 and K2"
+    ],
+    "value": "osu! keybinds"
+  },
+  {
+    "uniqueID": "bpmPos",
+    "type": "options",
+    "title": "BPM per key",
+    "description": "",
+    "options": [
+      "Hidden",
+      "Left",
+      "Right"
+    ],
+    "value": "Hidden"
+  },
+  {
+    "uniqueID": "showCount",
+    "type": "checkbox",
+    "title": "Show counter",
+    "description": "",
+    "options": "",
+    "value": true
+  },
+  {
+    "uniqueID": "animNumbers",
+    "type": "checkbox",
+    "title": "Animated numbers",
+    "description": "Counter digits roll when they change.",
+    "options": "",
+    "value": true
+  },
+  {
+    "uniqueID": "fontName",
+    "type": "options",
+    "title": "Font",
+    "description": "",
+    "options": [
+      "Nunito",
+      "Baloo",
+      "Segoe UI"
+    ],
+    "value": "Nunito"
+  }
+]

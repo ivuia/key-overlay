@@ -1,0 +1,8 @@
+Usecase: ingame, obs-overlay
+Name: Ivuia KeyOverlay
+Author: ivuia
+Version: 1.0.0
+CompatibleWith: tosu
+Resolution: 310x130
+authorLinks:
+Notes: Simple and fully customizable

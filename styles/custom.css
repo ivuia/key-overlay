@@ -1,0 +1,37 @@
+/*
+  Your fine-tuning. This file loads last.
+  Uncomment what you want to change and reload the overlay.
+  Colors are set in the tosu settings, not here.
+*/
+
+:root {
+  /* --key-w: 60px;               width of the Square key          */
+  /* --border-w: 2px;             border width (0 = none)          */
+  /* --text-pressed: #000000;     Square key text when pressed     */
+  /* --name-size: 20px;           name inside the Square key       */
+  /* --count-size: 14px;          counter inside the Square key    */
+  /* --label-size: 13px;          counter and name beside the key  */
+  /* --bpm-size: 14px;            BPM per key                      */
+  /* --glow: 12px;                glow when pressed (0 = none)     */
+  /* --squeeze: 0.65;             height of a pressed key          */
+  /* --squeeze-in: 70ms;          time to squeeze                  */
+  /* --squeeze-out: 220ms;        time to spring back on release   */
+  /* --fill-time: 400ms;          "Fill": time until full          */
+  /* --pulse-size: 14px;          "Pulse": glow size               */
+  /* --anim: 60ms;                color change duration            */
+  /* --trail-opacity: 0.8;        trail opacity                    */
+  /* --trail-radius: 4px;         trail corner roundness           */
+}
+
+/* "Default" style: bar width */
+/* body.simple { --key-w: 10px; } */
+
+/* Trail thinner than the key */
+/* .trail { height: 30px; } */
+
+/* Trail without the fade at the end */
+/* .trail { mask-image: none; } */
+
+/* New font: put the file in fonts/ */
+/* @font-face { font-family: "MinhaFonte"; src: url("../fonts/arquivo.ttf"); } */
+/* body { font-family: "MinhaFonte" !important; } */

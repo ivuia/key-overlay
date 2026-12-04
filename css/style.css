@@ -1,0 +1,384 @@
+/* Fonts from the fonts/ folder */
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/Nunito.ttf");
+  font-weight: 200 900;
+}
+
+@font-face {
+  font-family: "Baloo";
+  src: url("../fonts/Baloo2-Regular.ttf");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Baloo";
+  src: url("../fonts/Baloo2-Medium.ttf");
+  font-weight: 700;
+}
+
+/* Base look. To change something, copy the variable to styles/custom.css. */
+:root {
+  --key-w: 60px;
+  --gap: 5px;
+  --radius: 8px;
+  --border-w: 2px;
+  --border-color: #686868;
+  --key-bg: rgba(0, 0, 0, 0.6);
+  --text: #ffffff;
+  --text-pressed: #000000;
+  --name-size: 20px;
+  --count-size: 14px;
+  --glow: 12px;
+  --squeeze: 0.65;       /* height of a pressed key (0.65 = 65%) */
+  --squeeze-in: 70ms;    /* time to squeeze */
+  --squeeze-out: 220ms;  /* time to spring back */
+  --fill-time: 400ms;    /* "Fill": hold time until the key is full */
+  --pulse-size: 14px;    /* "Pulse": glow size at the highest BPM */
+  --anim: 60ms;
+  --trail-opacity: 0.8;
+  --trail-radius: 4px;
+  --label-size: 13px;
+  --bpm-size: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  font-family: "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: var(--text);
+  user-select: none;
+}
+
+/*
+  The overlay adapts to its window (the box in the in-game editor):
+  the keys share the height and the trail reaches the other edge.
+  Text keeps its size. No side margin: it sticks to the edge.
+*/
+#root {
+  width: 100%;
+  height: 100%;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: var(--gap);
+  transition: opacity 200ms;
+}
+
+/*
+  Keys stacked, trail always horizontal.
+  A grid with one row per key and these columns:
+  trail | BPM left | name left | key | name right | BPM right
+*/
+#lanes {
+  width: 100%;
+  display: grid;
+  height: 100%;
+  grid-template-columns: [trail] minmax(0, 1fr) [bpmL] auto [nameL] auto [key] auto [nameR] auto [bpmR] auto;
+  /* every key gets a row of the same height, sharing the window */
+  grid-auto-rows: minmax(0, 1fr);
+  align-items: center;
+  row-gap: var(--gap);
+}
+
+/* .lane takes no space: its children go straight into the grid */
+.lane {
+  display: contents;
+  /* key color, set in the settings */
+  --accent: #ffffff;
+}
+
+.lane > * {
+  grid-row: var(--row);
+}
+
+.trail {
+  /* reaches the key: a name/BPM on the same side sits on top of the trail */
+  grid-column: trail / key;
+  margin-right: 4px;
+  width: calc(100% - 4px);
+  height: 100%;
+  opacity: var(--trail-opacity);
+  mask-image: linear-gradient(to left, #000 40%, transparent);
+}
+
+.key {
+  grid-column: key;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--key-w);
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  line-height: 1.1;
+  white-space: nowrap;
+  background: var(--key-bg);
+  border: var(--border-w) solid var(--border-color);
+  border-radius: var(--radius);
+  transition: transform var(--squeeze-out) cubic-bezier(0.2, 0.8, 0.2, 1), background-color var(--anim), color var(--anim), box-shadow var(--anim);
+}
+
+.lane.pressed .key {
+  color: var(--text-pressed);
+  background: var(--accent);
+  box-shadow: 0 0 var(--glow) var(--accent);
+}
+
+/* ---------- Press animation ---------- */
+
+/* Squeeze: the key is squeezed from top and bottom */
+.anim-squeeze .lane.pressed .key {
+  transform: scaleY(var(--squeeze));
+  transition: transform var(--squeeze-in) cubic-bezier(0.2, 0.8, 0.2, 1), background-color var(--anim), color var(--anim), box-shadow var(--anim);
+}
+
+/* Fill: the color rises from the bottom while the key is held */
+.fill {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  background: var(--accent);
+  transition: height 200ms ease-out;
+}
+
+.anim-fill .fill {
+  display: block;
+}
+
+.anim-fill .lane.pressed .fill {
+  height: 100%;
+  transition: height var(--fill-time) linear;
+}
+
+/* the key does not change color at once: the fill shows the color */
+.anim-fill .lane.pressed .key {
+  color: var(--text);
+  background: var(--key-bg);
+  box-shadow: none;
+}
+
+.key > .name,
+.key > .count {
+  position: relative;
+}
+
+/* text inverts where the fill passes, so it stays readable */
+.anim-fill .key > .name,
+.anim-fill .key > .count {
+  mix-blend-mode: difference;
+}
+
+/* Pulse: the glow on each click is made in js/main.js (pulse) */
+.anim-pulse .lane.pressed .key {
+  box-shadow: none;
+}
+
+.name {
+  font-size: var(--name-size);
+}
+
+.count {
+  font-size: var(--count-size);
+  font-variant-numeric: tabular-nums;
+}
+
+/* plain or animated number, per "Animated numbers" */
+.count .odo,
+.anim-numbers .count .num {
+  display: none;
+}
+
+.anim-numbers .count .odo {
+  display: inline-block;
+}
+
+/* every part of the number has the same height; anything past it is hidden */
+/* each digit needs extra height, or the top of the next one shows below */
+.count .odometer.odometer-auto-theme {
+  font-family: inherit;
+  vertical-align: top;
+  overflow: hidden;
+  margin: -0.1em 0;
+}
+
+.count .odometer,
+.count .odometer * {
+  line-height: 1.45;
+  /* each digit's shadow would leak from the hidden digit below */
+  text-shadow: none;
+}
+
+/* shadow on the whole number, applied after clipping */
+.label .count .odometer {
+  filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 3px #000);
+}
+
+/* name outside the key: counter on top, name below */
+.label,
+.bpm {
+  position: relative;
+  z-index: 1;
+}
+
+.label {
+  display: none;
+  grid-column: nameL;
+  margin: 0 6px;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-align: left;
+  text-shadow: 0 0 3px #000, 0 0 6px #000;
+  transition: color var(--anim);
+}
+
+.label .count,
+.label .name {
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+
+.name-left .label,
+.name-right .label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.name-right .label {
+  grid-column: nameR;
+}
+
+/* with the name outside, the key is empty */
+.name-left .key > .name,
+.name-left .key > .count,
+.name-right .key > .name,
+.name-right .key > .count,
+.name-hide .name {
+  display: none;
+}
+
+.lane.pressed .label {
+  color: var(--accent);
+}
+
+/* BPM per key */
+.bpm {
+  display: none;
+  grid-column: bpmL;
+  margin: 0 6px;
+  font-size: var(--bpm-size);
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: right;
+  text-shadow: 0 0 3px #000, 0 0 6px #000;
+}
+
+.bpm-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.bpm-left .bpm,
+.bpm-right .bpm {
+  display: block;
+}
+
+.bpm-right .bpm {
+  grid-column: bpmR;
+  text-align: left;
+}
+
+.lane.off,
+body.hide-count .count {
+  display: none;
+}
+
+/* the outermost item has no margin, so it touches the edge */
+body:not(.invert).bpm-right .bpm,
+body:not(.invert).name-right:not(.bpm-right) .label {
+  margin-right: 0;
+}
+
+.invert.bpm-left .bpm,
+.invert.name-left:not(.bpm-left) .label {
+  margin-left: 0;
+}
+
+/* hidden until the settings arrive, so the wrong style never shows */
+body.loading {
+  visibility: hidden;
+}
+
+body.loading * {
+  transition: none !important;
+}
+
+body.concealed #root {
+  opacity: 0;
+}
+
+/* ---------- "Default" style: a thin bar per key (without this class = "Square") ---------- */
+
+body.simple {
+  --key-w: 10px;
+  --gap: 6px;
+  --key-bg: #686868;
+}
+
+.simple .key {
+  border: 0;
+  border-radius: min(var(--radius), 3px);
+}
+
+.simple .lane.pressed .key {
+  box-shadow: none;
+}
+
+.simple .key .name,
+.simple .key .count {
+  display: none;
+}
+
+/* ---------- Trail to the right (mirrored) ---------- */
+
+body.invert {
+  justify-content: flex-start;
+}
+
+.invert #root {
+  align-items: flex-start;
+}
+
+.invert #lanes {
+  grid-template-columns: [bpmL] auto [nameL] auto [key] auto [nameR] auto [bpmR] auto [trail] minmax(0, 1fr);
+}
+
+.invert .trail {
+  grid-column: nameR / -1;
+  margin: 0 0 0 4px;
+  transform: scaleX(-1);
+}
