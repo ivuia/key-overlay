@@ -4,5 +4,5 @@ Author: ivuia
 Version: 1.0.0
 CompatibleWith: tosu
 Resolution: 310x130
-authorLinks:
+authorLinks: https://github.com/ivuia
 Notes: Simple and fully customizable
