@@ -128,18 +128,39 @@
     "value": 350
   },
   {
-    "uniqueID": "invert",
-    "type": "checkbox",
-    "title": "Trail to the right",
-    "description": "Off: the trail goes to the left.",
+    "uniqueID": "trailDir",
+    "type": "options",
+    "title": "Trail direction",
+    "description": "Up and Down put the keys side by side (mania style).",
+    "options": [
+      "Left",
+      "Right",
+      "Up",
+      "Down"
+    ],
+    "value": "Left"
+  },
+  {
+    "uniqueID": "trailFade",
+    "type": "number",
+    "title": "Trail fade",
+    "description": "How much of the trail fades out at the end, in % (0 = no fade).",
     "options": "",
-    "value": false
+    "value": 60
+  },
+  {
+    "uniqueID": "trailOpacity",
+    "type": "number",
+    "title": "Trail opacity",
+    "description": "0 to 100.",
+    "options": "",
+    "value": 80
   },
   {
     "uniqueID": "namePos",
     "type": "options",
     "title": "Name and counter",
-    "description": "Beside the key, the counter sits above the name. In the Default style, \"Inside the key\" hides them.",
+    "description": "Beside the key, the counter sits above the name. In the Default style, \"Inside the key\" hides them. With the trail Up or Down, Left = above the key and Right = below.",
     "options": [
       "Inside the key",
       "Left",
@@ -163,7 +184,7 @@
     "uniqueID": "bpmPos",
     "type": "options",
     "title": "BPM per key",
-    "description": "",
+    "description": "With the trail Up or Down, Left = above the key and Right = below.",
     "options": [
       "Hidden",
       "Left",

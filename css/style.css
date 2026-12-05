@@ -117,7 +117,12 @@ body {
   width: calc(100% - 4px);
   height: 100%;
   opacity: var(--trail-opacity);
-  mask-image: linear-gradient(to left, #000 40%, transparent);
+  /* fades out at the end; --trail-fade comes from the "Trail fade" setting */
+  mask-image: linear-gradient(var(--fade-to, to left), #000 var(--trail-fade, 40%), transparent);
+}
+
+.no-fade .trail {
+  mask-image: none;
 }
 
 .key {
@@ -381,4 +386,94 @@ body.invert {
   grid-column: nameR / -1;
   margin: 0 0 0 4px;
   transform: scaleX(-1);
+}
+
+/*
+  ---------- Trail Up / Down (keys side by side) ----------
+  The same grid turned on its side: one column per key and these rows:
+  trail | BPM "left" (above) | name "left" | key | name "right" (below) | BPM "right"
+  Down = the same, mirrored (body.vertical.invert).
+*/
+
+.vertical #root {
+  padding: 0 10px;
+}
+
+.vertical #lanes {
+  grid-template-columns: none;
+  grid-template-rows: [trail] minmax(0, 1fr) [bpmL] auto [nameL] auto [key] auto [nameR] auto [bpmR] auto;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-rows: auto;
+  row-gap: 0;
+  column-gap: var(--gap);
+}
+
+.vertical .lane > * {
+  grid-column: var(--row);
+}
+
+.vertical .trail {
+  grid-row: trail / key;
+  width: 100%;
+  height: calc(100% - 4px);
+  margin: 0 0 4px;
+  --fade-to: to top;
+  transform: none;
+}
+
+.vertical .key {
+  grid-row: key;
+  width: 100%;
+  height: var(--key-w);
+}
+
+.vertical .label,
+.vertical .bpm {
+  justify-self: center;
+  margin: 4px 0;
+  text-align: center;
+}
+
+.vertical .label {
+  grid-row: nameL;
+}
+
+.vertical.name-right .label {
+  grid-row: nameR;
+}
+
+.vertical .bpm {
+  grid-row: bpmL;
+}
+
+.vertical.bpm-right .bpm {
+  grid-row: bpmR;
+}
+
+/* the key is squeezed from the sides */
+.vertical.anim-squeeze .lane.pressed .key {
+  transform: scaleX(var(--squeeze));
+}
+
+/* the outermost item touches the edge */
+.vertical:not(.invert).bpm-right .bpm,
+.vertical:not(.invert).name-right:not(.bpm-right) .label {
+  margin-bottom: 0;
+}
+
+.vertical.invert.bpm-left .bpm,
+.vertical.invert.name-left:not(.bpm-left) .label {
+  margin-top: 0;
+}
+
+/* Down: key on top, trail going down */
+.vertical.invert #lanes {
+  grid-template-rows: [bpmL] auto [nameL] auto [key] auto [nameR] auto [bpmR] auto [trail] minmax(0, 1fr);
+}
+
+.vertical.invert .trail {
+  grid-row: nameR / -1;
+  margin: 4px 0 0;
+  transform: scaleY(-1);
 }

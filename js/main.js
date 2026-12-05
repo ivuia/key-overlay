@@ -69,9 +69,20 @@ const english = (value) => LEGACY[value] ?? value;
 
 function applySettings() {
     cfg = Object.fromEntries(Object.entries({ ...defaults, ...saved }).map(([k, v]) => [k, english(v)]));
+    // older versions had a "Trail to the right" checkbox
+    if (saved.trailDir == null && saved.invert === true) cfg.trailDir = 'Right';
 
     const css = document.documentElement.style;
     if (cfg.radius != null) css.setProperty('--radius', `${num(cfg.radius, 8)}px`);
+
+    // trail fade (% of the trail that fades out) and opacity
+    const clamp = (v) => Math.min(100, Math.max(0, v));
+    const fade = clamp(num(cfg.trailFade, 60));
+    css.setProperty('--trail-fade', `${100 - fade}%`);
+    document.body.classList.toggle('no-fade', fade === 0);
+    if (cfg.trailOpacity != null && cfg.trailOpacity !== '') {
+        css.setProperty('--trail-opacity', clamp(num(cfg.trailOpacity, 80)) / 100);
+    } else css.removeProperty('--trail-opacity');
 
     // colors and key spacing (on body, so they win over the chosen style)
     const colorVars = { '--key-bg': cfg.keyColor, '--text': cfg.textColor, '--border-color': cfg.borderColor,
@@ -83,7 +94,10 @@ function applySettings() {
 
     // "Default" = thin bar, "Square" = key with a border
     document.body.classList.toggle('simple', cfg.keyStyle !== 'Square');
-    document.body.classList.toggle('invert', cfg.invert === true);
+    // Left = default, Right/Down are mirrored, Up/Down put the keys side by side
+    const dir = cfg.trailDir || 'Left';
+    document.body.classList.toggle('vertical', dir === 'Up' || dir === 'Down');
+    document.body.classList.toggle('invert', dir === 'Right' || dir === 'Down');
     document.body.classList.toggle('hide-count', cfg.showCount === false);
     document.body.classList.toggle('anim-numbers', cfg.animNumbers !== false);
     // older versions saved on/off
@@ -185,13 +199,15 @@ function pulse(key) {
     ], { duration: 250 + 250 * strength, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
 }
 
-// ---------- Trail drawing (the key is on the right) ----------
+// ---------- Trail drawing (the key is on the right, or at the bottom when vertical) ----------
+// Right and Down are mirrored in css/style.css.
 
 function draw() {
     const now = performance.now();
     const speed = num(cfg.trailSpeed, 350) / 1000; // px per millisecond
     const ratio = window.devicePixelRatio || 1;
     const radius = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--trail-radius')) || 0;
+    const vertical = document.body.classList.contains('vertical');
 
     for (const id of IDS) {
         const key = keys[id];
@@ -207,16 +223,21 @@ function draw() {
             ? cfg.trailColor
             : key.lane.style.getPropertyValue('--accent') || '#ffffff';
 
+        const length = vertical ? height : width;
+
         // drop what already left the screen
-        key.trails = key.trails.filter((t) => t.end === null || (now - t.end) * speed < width);
+        key.trails = key.trails.filter((t) => t.end === null || (now - t.end) * speed < length);
 
         for (const trail of key.trails) {
             const near = trail.end === null ? 0 : (now - trail.end) * speed;
-            const far = Math.min(width, Math.max((now - trail.start) * speed, near + 3));
+            const far = Math.min(length, Math.max((now - trail.start) * speed, near + 3));
+            const rect = vertical
+                ? [0, height - far, width, far - near]
+                : [width - far, 0, far - near, height];
 
             ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(width - far, 0, far - near, height, radius);
-            else ctx.rect(width - far, 0, far - near, height);
+            if (ctx.roundRect) ctx.roundRect(...rect, radius);
+            else ctx.rect(...rect);
             ctx.fill();
         }
     }

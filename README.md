@@ -16,7 +16,7 @@ A simple and fully customizable overlay for tosu.<br>
 
 ## Customizable!
 
-Pretty much _everything_ can be changed in the overlay's settings tab in tosu: key style, press animation, every color, key spacing, trail speed and direction, name, counter and per-key BPM. The overlay adapts to the size of its box, so just resize it in the in-game editor or in OBS. For fine-tuning, edit `styles/custom.css`.
+Pretty much _everything_ can be changed in the overlay's settings tab in tosu: key style, press animation, every color, key spacing, trail speed, fade, opacity and direction (left, right, or up/down with the keys side by side, mania style), name, counter and per-key BPM. The overlay adapts to the size of its box, so just resize it in the in-game editor or in OBS. For fine-tuning, edit `styles/custom.css`.
 
 <img src="img/img2.png" width="600"><br>
 <img src="img/img3.png" width="600">

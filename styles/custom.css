@@ -19,18 +19,19 @@
   /* --fill-time: 400ms;          "Fill": time until full          */
   /* --pulse-size: 14px;          "Pulse": glow size               */
   /* --anim: 60ms;                color change duration            */
-  /* --trail-opacity: 0.8;        trail opacity                    */
   /* --trail-radius: 4px;         trail corner roundness           */
 }
+
+/* Trail opacity and fade are tosu settings ("Trail opacity", "Trail fade"). */
 
 /* "Default" style: bar width */
 /* body.simple { --key-w: 10px; } */
 
-/* Trail thinner than the key */
+/* Trail thinner than the key (with the trail Up/Down, use width) */
 /* .trail { height: 30px; } */
 
-/* Trail without the fade at the end */
-/* .trail { mask-image: none; } */
+/* Key height with the trail Up/Down (it uses --key-w) */
+/* body.vertical { --key-w: 40px; } */
 
 /* New font: put the file in fonts/ */
 /* @font-face { font-family: "MinhaFonte"; src: url("../fonts/arquivo.ttf"); } */
